@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OAuth2 with Google — Study Project</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 640px; margin: 4rem auto; line-height: 1.6; }
+        a.btn { display: inline-block; padding: .6rem 1.2rem; background: #4285F4; color: #fff;
+                border-radius: 6px; text-decoration: none; font-weight: 600; }
+        code { background: #f3f3f3; padding: .15rem .4rem; border-radius: 4px; }
+        li { margin: .4rem 0; }
+    </style>
+</head>
+<body>
+    <h1>OAuth2 Login — Study Project</h1>
+
+    <!-- This link starts theory step 1: it hits
+         OAuth2AuthorizationRequestRedirectFilter, which answers with a
+         302 to accounts.google.com (step 2). -->
+    <a class="btn" href="/oauth2/authorization/google">Login with Google</a>
+
+    <h2>After logging in, explore:</h2>
+    <ul>
+        <li><a href="/user"><code>/user</code></a> — the OidcUser principal</li>
+        <li><a href="/user/claims"><code>/user/claims</code></a> — raw id_token claims as Google signed them</li>
+        <li><a href="/user/tokens"><code>/user/tokens</code></a> — the tokens held server-side for you</li>
+    </ul>
+
+    <form method="post" action="/logout">
+        <button type="submit">Logout</button>
+    </form>
+</body>
+</html>

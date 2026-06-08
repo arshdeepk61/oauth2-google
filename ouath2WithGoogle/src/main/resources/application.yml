@@ -1,0 +1,36 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: oauth2-with-google
+
+  config:
+    # absolute path so it loads regardless of the launch working directory.
+    # "optional:" means the app still starts without it (e.g. when the
+    # secret comes from an env var instead)
+    import: optional:file:E:/Projects/spring-security/ouath2WithGoogle/secrets.properties
+
+  security:
+    oauth2:
+      client:
+        registration:
+          # "google" here is the {registrationId} in both magic URLs:
+          #   /oauth2/authorization/google   and   /login/oauth2/code/google
+          google:
+            # public identifier — safe to commit (it appears in the browser URL anyway)
+            client-id: 941198750118-66fmqfghnuada6bnlb176cqad16bqe6d.apps.googleusercontent.com
+            # resolved from git-ignored secrets.properties (or an env var)
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope:
+              - openid    # <- this scope makes it OIDC (id_token is returned)
+              - profile
+              - email
+        # No "provider" section needed: Spring ships Google's endpoint URLs
+        # built in via CommonOAuth2Provider.GOOGLE (authorization-uri,
+        # token-uri, jwk-set-uri, user-info-uri).
+
+logging:
+  level:
+    # watch the flow happen: redirect filter, code exchange, JWKS fetch
+    org.springframework.security: DEBUG
